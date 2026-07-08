@@ -1555,6 +1555,44 @@ async function runAudit() {
 }
 </script>
 
+<script>
+// ── HOMEPAGE HANDOFF ─────────────────────────────────────────────────────
+// If a visitor arrives here already carrying ?domain=&name=&email= (sent by
+// the CenterNorth homepage's own audit form, which already posted this lead
+// to /lead), skip the lead-gate entirely and jump straight into the audit —
+// no need to ask for the same details twice.
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var domainParam = params.get('domain');
+  var nameParam = params.get('name');
+  var emailParam = params.get('email');
+
+  if (domainParam) {
+    var normalized = domainParam.trim();
+    if (!/^https?:\/\//i.test(normalized)) { normalized = 'https://' + normalized; }
+    var urlInput = document.getElementById('url-in');
+    if (urlInput) { urlInput.value = normalized; }
+  }
+
+  if (domainParam && nameParam && emailParam) {
+    // Lead already captured and sent to /lead by the homepage — don't post again.
+    window.leadData = {
+      name: nameParam,
+      email: emailParam,
+      company: '',
+      phone: '',
+      timestamp: new Date().toISOString()
+    };
+    var gate = document.getElementById('lead-gate');
+    var tool = document.getElementById('audit-tool');
+    if (gate) { gate.style.display = 'none'; }
+    if (tool) { tool.style.display = 'block'; }
+    setStatus('Welcome ' + nameParam + '! Running your AI Visibility Audit...', 'active');
+    runAudit();
+  }
+})();
+</script>
+
 <div style="background:#06090a;padding:20px;text-align:center;border-top:1px solid rgba(255,255,255,.06)">
   <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:8px 16px;margin-bottom:10px">
     <div style="width:18px;height:18px;border-radius:4px;background:linear-gradient(135deg,#d4a8ff,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#fff;flex-shrink:0">C</div>
