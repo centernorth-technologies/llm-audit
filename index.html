@@ -1564,7 +1564,10 @@ async function runAudit() {
 (function () {
   var params = new URLSearchParams(window.location.search);
   var domainParam = params.get('domain');
-  var nameParam = params.get('name');
+  // NOTE: this arrives as 'lead_name', not 'name' — the homepage and the
+  // /llm-audit/ iframe embed both use 'lead_name' because WordPress reserves
+  // 'name' as a query var for post/page slug lookup and will 404 on it.
+  var nameParam = params.get('lead_name');
   var emailParam = params.get('email');
 
   if (domainParam) {
