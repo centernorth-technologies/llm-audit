@@ -1543,7 +1543,10 @@ async function runAudit() {
     showResults(parsed);
 
     // ── Trigger follow-up email sequence after 8 minute delay ──
-    setTimeout(function() { triggerFollowUpWorkflow(parsed, raw); }, 8 * 60 * 1000);
+    // Fires as soon as the audit finishes rendering, instead of waiting 8
+    // minutes — the old delay meant a lead was lost entirely if the visitor
+    // closed the tab before it fired.
+    triggerFollowUpWorkflow(parsed, raw);
 
   } catch(e) {
     if (window._stepInterval) { clearInterval(window._stepInterval); window._stepInterval = null; }
