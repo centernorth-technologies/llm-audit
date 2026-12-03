@@ -1489,7 +1489,7 @@ async function runAudit() {
     var resp = await fetch("https://hitmantech-proxy.jmarino.workers.dev/audit", {
       method: "POST",
       headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({url: raw, model: "claude-sonnet-4-5", max_tokens: 8000, system: SYS})
+      body: JSON.stringify({url: raw, model: "claude-sonnet-5-5", max_tokens: 8000, system: SYS})
     });
     var data = await resp.json();
     if (data.error) { throw new Error(data.error.message || JSON.stringify(data.error)); }
