@@ -1,0 +1,19 @@
+{
+  "name": "hitmantech-proxy",
+  "main": "index.mjs",
+  "account_id": "f877e05ef32eb474a3a88e312b9f888b",
+  "compatibility_date": "2026-12-01",
+  "d1_databases": [
+    {
+      "binding": "AUDIT_DB",
+      "database_name": "centernorth-audit-reports",
+      "database_id": "05e22cf4-34a2-4db9-a48d-750372cd9ba8"
+    }
+  ],
+  "services": [
+    {
+      "binding": "REPORT_COMPLETE",
+      "service": "centernorth-report-complete"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+# CenterNorth audit upgrade
+
+Implement the owner's December 4, 2026 approved Free AI Visibility & SEO Audit specification on existing main and the three named existing Workers only. Preserve /lead, /followup, Sheets history, Gmail/OAuth, sequence subjects/timing/reply termination, /odj-intake and /dashboard-data. Develop and verify before production. Preserve rollback files privately and Cloudflare deployment versions; never commit credentials or customer data. Reuse approved CenterNorth brand and pinned motion skills. No unrelated page changes, new branches, replacement Workers, screenshots, recordings, preliminary audits or additional approval gates. Report actual tested/deployed functionality and limitations concisely.

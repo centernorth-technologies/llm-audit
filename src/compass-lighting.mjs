@@ -1,0 +1,8 @@
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {HDRLoader} from 'three/addons/loaders/HDRLoader.js';
+export const compassLightingSpec={environment:'Poly Haven Studio Small 09 (CC0)',environmentIntensity:1.15,exposure:1.05,environmentRotation:[.25,1.85,0],key:{color:0xf3fff9,intensity:3.2,position:[-4,5,6]},fill:{color:0xd8e5ff,intensity:1.3,position:[4,1,4]},rim:{color:0x31a05b,intensity:2.1,position:[3,3,-3]}};
+let hdr;
+export async function loadCompassEnvironment(renderer){const pmrem=new THREE.PMREMGenerator(renderer);try{hdr??=new HDRLoader().loadAsync(new URL('./studio-small-09-1k.hdr',import.meta.url).href);const source=await hdr,env=pmrem.fromEquirectangular(source);return {target:env,name:compassLightingSpec.environment}}catch(e){console.warn('Studio HDR unavailable; using procedural softbox environment.',e);const room=new RoomEnvironment(),env=pmrem.fromScene(room,.04);room.dispose();return{target:env,name:'Procedural softbox fallback'}}finally{pmrem.dispose()}}
+export function addCompassLighting(scene){scene.add(new THREE.HemisphereLight(0xe6f4ec,0x07120c,.65));for(const role of ['key','fill','rim']){const p=compassLightingSpec[role],l=new THREE.DirectionalLight(p.color,p.intensity);l.position.set(...p.position);scene.add(l)}}
+export function compassRenderQuality(width,height,nativeDpr,mobile){const budget=mobile?2_000_000:8_000_000,ratio=Math.min(nativeDpr,mobile?2:Infinity,Math.sqrt(budget/(width*height)));return {ratio,budget,reason:ratio>=nativeDpr-.001?'native display density':mobile?'mobile pixel budget':'8 megapixel desktop safety budget'}}
