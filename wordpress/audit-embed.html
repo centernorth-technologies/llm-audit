@@ -1,3 +1,4 @@
+<style>body.page-id-51 [data-cnh-header]{z-index:100}body.page-id-51 .elementor-51{position:relative;z-index:0;isolation:isolate}#llm-audit-frame{position:relative;z-index:0;isolation:isolate}</style>
 <iframe id="llm-audit-frame" title="Free AI Visibility & SEO Audit" style="display:block;border:none;overflow:hidden" width="100%" height="800" frameborder="0" scrolling="no" referrerpolicy="no-referrer"></iframe>
 <script>
 (function () {
@@ -6,9 +7,9 @@
   var pageParams = new URLSearchParams(window.location.search);
   var fragment = new URLSearchParams(window.location.hash.slice(1));
   var token = fragment.get('report') || pageParams.get('report');
-  var forward = new URLSearchParams();
+  var forward = new URLSearchParams({v:'2.0.2'});
   if (!/^[a-f0-9]{64}$/.test(token || '')) {
-    ['domain', 'lead_name', 'email'].forEach(function (key) {
+    ['domain', 'website', 'url', 'lead_name', 'email', 'company', 'phone'].forEach(function (key) {
       var val = pageParams.get(key);
       if (val) forward.set(key, val);
     });
