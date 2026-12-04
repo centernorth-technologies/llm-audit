@@ -17,6 +17,22 @@
   frame.src = baseUrl + (forward.toString() ? '?' + forward.toString() : '') + (token ? '#report=' + token : '');
   window.addEventListener('message', function (event) {
     if (event.origin !== 'https://centernorth-technologies.github.io' || event.source !== frame.contentWindow) return;
+    if (event.data && event.data.type === 'cnh-report-pdf') {
+      var bytes = event.data.bytes;
+      var fileName = event.data.fileName;
+      if (!(bytes instanceof ArrayBuffer) || bytes.byteLength < 5 || bytes.byteLength > 20971520 || !/^CenterNorth-AI-Visibility-SEO-[a-z0-9.-]+\.pdf$/i.test(fileName || '')) return;
+      if (String.fromCharCode.apply(null, new Uint8Array(bytes, 0, 5)) !== '%PDF-') return;
+      var fileUrl = URL.createObjectURL(new Blob([bytes], {type:'application/pdf'}));
+      var download = document.createElement('a');
+      download.href = fileUrl;
+      download.download = fileName;
+      download.style.display = 'none';
+      document.body.appendChild(download);
+      download.click();
+      download.remove();
+      setTimeout(function () { URL.revokeObjectURL(fileUrl); }, 60000);
+      return;
+    }
     if (event.data && event.data.type === 'cnh-report-ready' && /^[a-f0-9]{64}$/.test(event.data.token || '')) {
       var saved = new URL(window.location.href);
       ['domain', 'lead_name', 'email', 'report'].forEach(function (key) { saved.searchParams.delete(key); });
